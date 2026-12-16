@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="100%" height="auto" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; rx: 12; }
+      .label { font-size: 15px; font-weight: bold; fill: #334155; text-anchor: middle; dominant-baseline: middle; }
+      .title { font-size: 22px; font-weight: bold; fill: #1e293b; }
+      .line { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="#ffffff"/>
+
+  <text x="55" y="55" class="title">Логическая схема сайта библиотеки на WordPress</text>
+
+  <!-- Посетитель -->
+  <rect x="50" y="140" width="170" height="70" class="box"/>
+  <text x="135" y="175" class="label">Посетитель</text>
+
+  <!-- Публичный сайт -->
+  <rect x="290" y="140" width="220" height="70" class="box"/>
+  <text x="400" y="175" class="label">Публичный сайт библиотеки</text>
+
+  <!-- Страницы/представления -->
+  <rect x="730" y="70" width="220" height="65" class="box"/>
+  <text x="840" y="102" class="label">Страница новости</text>
+
+  <rect x="730" y="165" width="220" height="65" class="box"/>
+  <text x="840" y="197" class="label">Каталог мероприятий</text>
+
+  <rect x="730" y="260" width="220" height="65" class="box"/>
+  <text x="840" y="292" class="label">Карточка мероприятия</text>
+
+  <!-- Контент WordPress -->
+  <rect x="300" y="300" width="230" height="75" class="box"/>
+  <text x="415" y="328" class="label">Контент WordPress</text>
+  <text x="415" y="350" font-size="12" fill="#475569" text-anchor="middle">Записи, страницы, CPT «Мероприятие»</text>
+
+  <!-- Сотрудник -->
+  <rect x="50" y="430" width="170" height="70" class="box"/>
+  <text x="135" y="458" class="label">Сотрудник</text>
+  <text x="135" y="478" font-size="12" fill="#475569" text-anchor="middle">библиотеки</text>
+
+  <!-- Панель управления -->
+  <rect x="290" y="430" width="220" height="70" class="box"/>
+  <text x="400" y="465" class="label">Панель управления WordPress</text>
+
+  <!-- Событие публикации -->
+  <rect x="580" y="390" width="200" height="70" class="box"/>
+  <text x="680" y="418" class="label">Событие публикации</text>
+  <text x="680" y="438" font-size="12" fill="#475569" text-anchor="middle">хук / вебхук</text>
+
+  <!-- Внешний обработчик -->
+  <rect x="720" y="510" width="230" height="70" class="box"/>
+  <text x="835" y="538" class="label">Внешний обработчик</text>
+  <text x="835" y="558" font-size="12" fill="#475569" text-anchor="middle">календарь / уведомления</text>
+
+  <!-- Стрелки -->
+  <line x1="220" y1="175" x2="285" y2="175" class="line"/>
+  <line x1="510" y1="160" x2="725" y2="102" class="line"/>
+  <line x1="510" y1="175" x2="725" y2="197" class="line"/>
+  <line x1="510" y1="190" x2="725" y2="292" class="line"/>
+  <line x1="415" y1="210" x2="415" y2="295" class="line"/>
+
+  <line x1="220" y1="465" x2="285" y2="465" class="line"/>
+  <line x1="400" y1="430" x2="400" y2="380" class="line"/>
+
+  <line x1="530" y1="338" x2="575" y2="410" class="line"/>
+  <line x1="680" y1="460" x2="775" y2="505" class="line"/>
+</svg>
