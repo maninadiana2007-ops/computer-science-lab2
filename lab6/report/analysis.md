@@ -143,7 +143,7 @@
 
 ## 5. Логическая схема цифрового продукта
 
-![Логическая схема сайта библиотеки на WordPress](../images/product_scheme.png)
+![Логическая схема сайта библиотеки на WordPress](../images/product_scheme.svg)
 
 **Исходный файл схемы:** [product_scheme.svg](../images/product_scheme.svg)
 
