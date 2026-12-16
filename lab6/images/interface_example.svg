@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="100%" height="auto" font-family="Arial, sans-serif">
+  <!-- Фон -->
+  <rect width="900" height="540" fill="#ffffff"/>
+
+  <!-- Заголовок над макетом -->
+  <text x="40" y="42" font-size="24" font-weight="bold" fill="#1e293b">Учебный макет интерфейса сайта библиотеки</text>
+  <text x="40" y="68" font-size="14" fill="#64748b">Иллюстрация, не скриншот WordPress CMS</text>
+
+  <!-- Основная рамка сайта -->
+  <rect x="40" y="90" width="820" height="420" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Шапка сайта -->
+  <path d="M 40 102 Q 40 90 52 90 L 848 90 Q 860 90 860 102 L 860 140 L 40 140 Z" fill="#eef3f8"/>
+  <line x1="40" y1="140" x2="860" y2="140" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="70" y="122" font-size="18" font-weight="bold" fill="#334155">ГОРОДСКАЯ БИБЛИОТЕКА</text>
+  <text x="580" y="122" font-size="14" fill="#334155">Новости</text>
+  <text x="655" y="122" font-size="14" fill="#334155">Мероприятия</text>
+  <text x="755" y="122" font-size="14" fill="#334155">О библиотеке</text>
+
+  <!-- Главный блок (слева) -->
+  <rect x="70" y="165" width="490" height="165" rx="10" fill="#e8f1ec"/>
+  <text x="100" y="215" font-size="19" font-weight="bold" fill="#1e293b">Главная новость</text>
+  <text x="100" y="245" font-size="15" fill="#334155">Открытие летнего читального зала и новые поступления</text>
+
+  <!-- Боковой блок (справа) -->
+  <rect x="590" y="165" width="240" height="165" rx="10" fill="#f1f5f9"/>
+  <text x="615" y="205" font-size="17" font-weight="bold" fill="#1e293b">Анонсы и подписка</text>
+  <text x="615" y="230" font-size="14" fill="#334155">Новости библиотеки</text>
+  <rect x="615" y="245" width="190" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="625" y="266" font-size="13" fill="#94a3b8">Email</text>
+
+  <!-- Заголовок нижнего блока -->
+  <text x="70" y="368" font-size="18" font-weight="bold" fill="#1e293b">Каталог мероприятий</text>
+
+  <!-- Карточки мероприятий -->
+  <rect x="70" y="385" width="225" height="95" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="90" y="425" font-size="14" font-weight="bold" fill="#334155">Встреча с автором</text>
+  <text x="90" y="450" font-size="12" fill="#64748b">12 мая, 18:00</text>
+
+  <rect x="330" y="385" width="225" height="95" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="350" y="425" font-size="14" font-weight="bold" fill="#334155">Мастер-класс</text>
+  <text x="350" y="450" font-size="12" fill="#64748b">15 мая, 16:00</text>
+
+  <rect x="590" y="385" width="240" height="95" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="610" y="425" font-size="14" font-weight="bold" fill="#334155">Книжный клуб</text>
+  <text x="610" y="450" font-size="12" fill="#64748b">20 мая, 19:00</text>
+</svg>
