@@ -1,28 +1,41 @@
-cat <<'EOF' > variant-1.txt
-##########
-#...#.#.##
-###...#.##
-#........#
-#....##G.#
-#........#
-#S##.#..##
-##########
-EOF
-
-cat <<'EOF' > maze.php
 <?php
 declare(strict_types=1);
-const DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]];
-function parseMaze(array $lines): array {
-    if (!$lines || !is_string($lines[0]) || strlen($lines[0]) === 0) {
+
+$map = ['#######', '#S...G#', '#######'];
+$directions = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+
+function turnRobot(int $direction, int $quarterTurns): int {
+    return (($direction + $quarterTurns) % 4 + 4) % 4;
+}
+
+function canStep(array $map, int $row, int $col): bool {
+    if ($row < 0 || $row >= count($map)) {
+        return false;
+    }
+    if ($col < 0 || $col >= strlen($map[$row])) {
+        return false;
+    }
+    return $map[$row][$col] !== '#';
+}
+
+function atGoal(array $position, array $goal): bool {
+    return $position === $goal;
+}
+
+function validateMap(array $lines): array {
+    if ($lines === [] || !is_string($lines[0]) || $lines[0] === '') {
         throw new InvalidArgumentException('Empty map');
     }
-    $width = strlen($lines[0]); $grid = []; $starts = []; $goals = [];
+    $width = strlen($lines[0]);
+    $starts = [];
+    $goals = [];
     foreach ($lines as $r => $line) {
-        if (!is_string($line) || strlen($line) !== $width || preg_match('/[^#.SG]/', $line)) {
-            throw new InvalidArgumentException('Map must be rectangular ASCII: # . S G');
+        if (!is_string($line) || strlen($line) !== $width) {
+            throw new InvalidArgumentException('Map must be rectangular');
         }
-        $grid[] = str_split($line);
+        if (preg_match('/[^#.SG]/', $line)) {
+            throw new InvalidArgumentException('Map must contain only # . S G');
+        }
         for ($c = 0; $c < $width; $c++) {
             if ($line[$c] === 'S') $starts[] = [$r, $c];
             if ($line[$c] === 'G') $goals[] = [$r, $c];
@@ -31,80 +44,88 @@ function parseMaze(array $lines): array {
     if (count($starts) !== 1 || count($goals) !== 1) {
         throw new InvalidArgumentException('Exactly one S and one G are required');
     }
-    return ['grid' => $grid, 'start' => $starts[0], 'goal' => $goals[0]];
+    return ['grid' => $lines, 'start' => $starts[0], 'goal' => $goals[0]];
 }
-function keyOf(array $p): string { return $p[0] . ',' . $p[1]; }
-function canMove(array $grid, array $p): bool {
-    return isset($grid[$p[0]][$p[1]]) && $grid[$p[0]][$p[1]] !== '#';
-}
-function turn(int $direction, int $quarterTurns): int {
-    return (($direction + $quarterTurns) % 4 + 4) % 4;
-}
-function forward(array $p, int $direction): array {
-    return [$p[0] + DIRS[$direction][0], $p[1] + DIRS[$direction][1]];
-}
-function isGoal(array $position, array $goal): bool { return $position === $goal; }
-function bfs(array $maze): array {
-    $grid = $maze['grid']; $start = $maze['start']; $goal = $maze['goal'];
-    $queue = new SplQueue(); $queue->enqueue($start);
-    $parents = [keyOf($start) => null]; $processed = 0; $checks = 0;
-    while (!$queue->isEmpty()) {
-        $current = $queue->dequeue(); $processed++;
-        if (isGoal($current, $goal)) {
-            $path = []; $p = $current;
-            while ($p !== null) { $path[] = $p; $p = $parents[keyOf($p)]; }
-            $path = array_reverse($path);
-            return ['status'=>'found', 'path'=>$path, 'moves'=>count($path)-1,
-                    'processed'=>$processed, 'checks'=>$checks];
-        }
-        for ($d = 0; $d < 4; $d++) {
-            $next = forward($current, $d); $checks++; $key = keyOf($next);
-            if (canMove($grid, $next) && !array_key_exists($key, $parents)) {
-                $parents[$key] = $current;
-                $queue->enqueue($next);
-            }
-        }
-    }
-    return ['status'=>'no_path', 'path'=>[], 'moves'=>null,
-            'processed'=>$processed, 'checks'=>$checks];
-}
-function rightHand(array $maze, int $direction = 1): array {
-    if ($direction < 0 || $direction > 3) throw new InvalidArgumentException('Direction 0..3');
-    $grid = $maze['grid']; $goal = $maze['goal']; $p = $maze['start'];
-    $path = [$p]; $states = []; $checks = 0;
+
+function runRightHand(array $lines, int $direction = 1): array {
+    global $directions;
+    $maze = validateMap($lines);
+    $grid = $maze['grid'];
+    $goal = $maze['goal'];
+    $pos = $maze['start'];
+    $path = [$pos];
+    $states = [];
+    $checks = 0;
+
     while (true) {
-        if (isGoal($p, $goal)) return ['status'=>'found', 'path'=>$path,
-            'moves'=>count($path)-1, 'processed'=>count($states), 'checks'=>$checks];
-        $state = keyOf($p) . ',' . $direction;
-        if (isset($states[$state])) return ['status'=>'cycle', 'path'=>$path,
-            'moves'=>count($path)-1, 'processed'=>count($states), 'checks'=>$checks];
-        $states[$state] = true; $moved = false;
+        if (atGoal($pos, $goal)) {
+            return ['status' => 'found', 'path' => $path, 'moves' => count($path) - 1, 'processed' => count($states), 'checks' => $checks];
+        }
+        $state = $pos[0] . ',' . $pos[1] . ',' . $direction;
+        if (isset($states[$state])) {
+            return ['status' => 'cycle', 'path' => $path, 'moves' => count($path) - 1, 'processed' => count($states), 'checks' => $checks];
+        }
+        $states[$state] = true;
+        $moved = false;
+
         foreach ([1, 0, -1, 2] as $rotation) {
-            $nextDirection = turn($direction, $rotation);
-            $next = forward($p, $nextDirection); $checks++;
-            if (canMove($grid, $next)) {
-                $direction = $nextDirection; $p = $next; $path[] = $p;
-                $moved = true; break;
+            $nextDir = turnRobot($direction, $rotation);
+            $nextRow = $pos[0] + $directions[$nextDir][0];
+            $nextCol = $pos[1] + $directions[$nextDir][1];
+            $checks++;
+            if (canStep($grid, $nextRow, $nextCol)) {
+                $direction = $nextDir;
+                $pos = [$nextRow, $nextCol];
+                $path[] = $pos;
+                $moved = true;
+                break;
             }
         }
-        if (!$moved) return ['status'=>'trapped', 'path'=>$path, 'moves'=>count($path)-1,
-            'processed'=>count($states), 'checks'=>$checks];
+        if (!$moved) {
+            return ['status' => 'trapped', 'path' => $path, 'moves' => count($path) - 1, 'processed' => count($states), 'checks' => $checks];
+        }
     }
 }
-function examples(): array {
-    return [
-        'corridor' => ['#######', '#S...G#', '#######'],
-        'dead_end' => ['#######', '#S#..G#', '#.#.#.#', '#...#.#', '#######'],
-        'no_path' => ['#####', '#S#G#', '#####'],
-        'open_room' => ['#######', '#S....#', '#.....#', '#..G..#', '#.....#', '#.....#', '#######'],
-        'boundary' => ['S.G'],
-    ];
+
+function printRobotResult(string $label, array $result): void {
+    echo "=== $label ===\n";
+    echo "status: {$result['status']}\n";
+    echo "moves: " . ($result['moves'] ?? 'null') . "\n";
+    echo "checks: {$result['checks']}\n";
+    echo "path: " . json_encode($result['path'], JSON_UNESCAPED_UNICODE) . "\n\n";
 }
+
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    foreach (examples() as $name => $lines) {
-        $maze = parseMaze($lines);
-        echo json_encode(['case'=>$name, 'bfs'=>bfs($maze), 'right_hand'=>rightHand($maze)],
-            JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . PHP_EOL;
+    $arg = $argv[1] ?? null;
+    if ($arg !== null) {
+        $lines = @file($arg, FILE_IGNORE_NEW_LINES);
+        if ($lines === false) {
+            fwrite(STDERR, "Cannot read file: $arg\n");
+            exit(1);
+        }
+        try {
+            $rh = runRightHand($lines, 1);
+            printRobotResult("right_hand ($arg)", $rh);
+            if (file_exists(__DIR__ . '/maze.php')) {
+                require_once __DIR__ . '/maze.php';
+                $bfs = bfs(parseMaze($lines));
+                echo "=== bfs ($arg) ===\n";
+                echo "status: {$bfs['status']}\n";
+                echo "moves: " . ($bfs['moves'] ?? 'null') . "\n";
+                echo "checks: {$bfs['checks']}\n";
+                echo "path: " . json_encode($bfs['path'], JSON_UNESCAPED_UNICODE) . "\n\n";
+            }
+        } catch (InvalidArgumentException $e) {
+            fwrite(STDERR, 'Invalid input: ' . $e->getMessage() . PHP_EOL);
+            exit(2);
+        }
+    } else {
+        try {
+            $result = runRightHand($map, 1);
+            printRobotResult('starter map', $result);
+        } catch (InvalidArgumentException $e) {
+            fwrite(STDERR, 'Invalid input: ' . $e->getMessage() . PHP_EOL);
+            exit(2);
+        }
     }
 }
-EOF
