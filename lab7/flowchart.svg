@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="920" viewBox="0 0 820 920" font-family="Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#222"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#222222; stroke-width:1.6; rx:6; }
+      .term { fill:#e8f4ff; stroke:#1b5e9c; stroke-width:1.8; rx:18; }
+      .dec { fill:#fff8e1; stroke:#9c6b00; stroke-width:1.6; }
+      .err { fill:#ffecec; stroke:#b00020; stroke-width:1.6; rx:6; }
+      .ok { fill:#e8ffe8; stroke:#1b7a1b; stroke-width:1.6; rx:6; }
+      .line { stroke:#222222; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+      .lbl { font-size:12px; fill:#333333; }
+    </style>
+  </defs>
+
+  <rect x="10" y="10" width="800" height="900" fill="#ffffff" stroke="#dddddd"/>
+
+  <!-- Старт -->
+  <ellipse class="term" cx="370" cy="45" rx="75" ry="22"/>
+  <text x="370" y="50" text-anchor="middle">Старт</text>
+
+  <!-- Валидация карты -->
+  <rect class="box" x="230" y="85" width="280" height="45"/>
+  <text x="370" y="105" text-anchor="middle">Загрузка карты</text>
+  <text x="370" y="122" text-anchor="middle" font-size="11">и проверка формата (# . S G, 1 S, 1 G)</text>
+
+  <!-- Ошибка? -->
+  <polygon class="dec" points="370,150 490,190 370,230 250,190"/>
+  <text x="370" y="195" text-anchor="middle">Карта корректна?</text>
+
+  <rect class="err" x="550" y="170" width="220" height="40"/>
+  <text x="660" y="195" text-anchor="middle">Ошибка входа (исключение)</text>
+
+  <!-- Инициализация -->
+  <rect class="box" x="210" y="255" width="320" height="50"/>
+  <text x="370" y="275" text-anchor="middle">Инициализация:</text>
+  <text x="370" y="293" text-anchor="middle" font-size="11">pos = S, dir = восток (1), path = [S], states = {}, checks = 0</text>
+
+  <!-- Цель? -->
+  <polygon class="dec" points="370,330 490,370 370,410 250,370"/>
+  <text x="370" y="375" text-anchor="middle">pos == G?</text>
+
+  <rect class="ok" x="550" y="350" width="180" height="40"/>
+  <text x="640" y="375" text-anchor="middle">status = found</text>
+
+  <!-- Повтор состояния? -->
+  <polygon class="dec" points="370,435 510,475 370,515 230,475"/>
+  <text x="370" y="471" text-anchor="middle">(row, col, dir)</text>
+  <text x="370" y="487" text-anchor="middle">уже в states?</text>
+
+  <rect class="ok" x="560" y="455" width="170" height="40"/>
+  <text x="645" y="480" text-anchor="middle">status = cycle</text>
+
+  <!-- Запомнить и проверить направления -->
+  <rect class="box" x="190" y="540" width="360" height="55"/>
+  <text x="370" y="560" text-anchor="middle">states[row,col,dir] = true</text>
+  <text x="370" y="578" text-anchor="middle" font-size="11">Проверка: направо, прямо, налево, назад; checks++</text>
+
+  <!-- canStep? -->
+  <polygon class="dec" points="370,625 500,670 370,715 240,670"/>
+  <text x="370" y="675" text-anchor="middle">canStep(next)?</text>
+
+  <rect class="ok" x="550" y="650" width="210" height="40"/>
+  <text x="655" y="675" text-anchor="middle">Повернуться и шагнуть (path[])</text>
+
+  <!-- Все направления проверены? -->
+  <polygon class="dec" points="130,625 230,670 130,715 30,670"/>
+  <text x="130" y="665" text-anchor="middle" font-size="11">Проверены</text>
+  <text x="130" y="680" text-anchor="middle" font-size="11">все 4?</text>
+
+  <!-- Ещё поворот? / trapped -->
+  <rect class="err" x="40" y="760" width="180" height="40"/>
+  <text x="130" y="785" text-anchor="middle">status = trapped</text>
+
+  <!-- Линии -->
+  <line class="line" x1="370" y1="67" x2="370" y2="85"/>
+  <line class="line" x1="370" y1="130" x2="370" y2="150"/>
+  <line class="line" x1="490" y1="190" x2="550" y2="190"/>
+  <text class="lbl" x="515" y="182">Нет</text>
+  <line class="line" x1="370" y1="230" x2="370" y2="255"/>
+  <text class="lbl" x="380" y="248">Да</text>
+
+  <line class="line" x1="370" y1="305" x2="370" y2="330"/>
+  <line class="line" x1="490" y1="370" x2="550" y2="370"/>
+  <text class="lbl" x="515" y="362">Да</text>
+  <line class="line" x1="370" y1="410" x2="370" y2="435"/>
+  <text class="lbl" x="380" y="428">Нет</text>
+
+  <line class="line" x1="510" y1="475" x2="560" y2="475"/>
+  <text class="lbl" x="530" y="467">Да</text>
+  <line class="line" x1="370" y1="515" x2="370" y2="540"/>
+  <text class="lbl" x="380" y="533">Нет</text>
+
+  <line class="line" x1="370" y1="595" x2="370" y2="625"/>
+  <line class="line" x1="500" y1="670" x2="550" y2="670"/>
+  <text class="lbl" x="520" y="662">Да</text>
+  <line class="line" x1="240" y1="670" x2="230" y2="670"/>
+  <text class="lbl" x="232" y="662">Нет</text>
+
+  <!-- Возврат от шага к проверке цели -->
+  <path class="line" d="M655,650 L655,605 L785,605 L785,370 L730,370"/>
+  <text class="lbl" x="660" y="598">следующий шаг</text>
+
+  <!-- Возврат если ещё есть направления -->
+  <path class="line" d="M130,625 L130,595 L190,595"/>
+  <text class="lbl" x="135" y="615">Да (ещё есть)</text>
+
+  <!-- Если все 4 закрыты -->
+  <line class="line" x1="130" y1="715" x2="130" y2="760"/>
+  <text class="lbl" x="140" y="742">Нет (все 4 закрыты)</text>
+</svg>
