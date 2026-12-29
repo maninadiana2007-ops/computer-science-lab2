@@ -1,75 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" font-family="Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" font-family="Arial, sans-serif" font-size="13">
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
       <path d="M0,0 L0,6 L9,3 z" fill="#222"/>
     </marker>
   </defs>
 
-  <rect width="1040" height="660" fill="#ffffff"/>
+  <rect width="1180" height="660" fill="#ffffff"/>
 
   <!-- Зона недоверия -->
   <rect x="30" y="150" width="220" height="280" fill="#f5f5f5" stroke="#777" stroke-width="1.5" stroke-dasharray="6,4" rx="10"/>
   <text x="140" y="178" text-anchor="middle" font-weight="bold">Зона недоверия</text>
   <text x="140" y="198" text-anchor="middle" font-size="11">Браузер пользователя</text>
 
-  <rect x="55" y="220" width="170" height="60" fill="#e8f4ff" stroke="#1b5e9c" stroke-width="1.6" rx="8"/>
-  <text x="140" y="245" text-anchor="middle">Пользователь</text>
-  <text x="140" y="265" text-anchor="middle" font-size="11">Студент / Преподаватель / Админ</text>
+  <rect x="55" y="220" width="170" height="70" fill="#e8f4ff" stroke="#1b5e9c" stroke-width="1.6" rx="8"/>
+  <text x="140" y="248" text-anchor="middle">Пользователь</text>
+  <text x="140" y="268" text-anchor="middle" font-size="11">Студент / Преподаватель / Админ</text>
 
   <!-- Граница доверия -->
-  <line x1="310" y1="60" x2="310" y2="610" stroke="#b00020" stroke-width="2.5" stroke-dasharray="10,6"/>
-  <text x="325" y="85" fill="#b00020" font-weight="bold">Граница доверия</text>
-  <text x="325" y="105" fill="#b00020" font-size="11">HTTPS; данные запроса от пользователя не доверенные</text>
+  <line x1="310" y1="50" x2="310" y2="620" stroke="#b00020" stroke-width="2.5" stroke-dasharray="10,6"/>
+  <text x="325" y="75" fill="#b00020" font-weight="bold">Граница доверия</text>
+  <text x="325" y="95" fill="#b00020" font-size="11">HTTPS; данные запроса от пользователя не доверенные</text>
 
   <!-- API -->
-  <rect x="360" y="125" width="280" height="100" fill="#fff8e1" stroke="#9c6b00" stroke-width="1.6" rx="8"/>
-  <text x="500" y="150" text-anchor="middle" font-weight="bold">API / HTTP-маршрутизатор</text>
-  <text x="500" y="170" text-anchor="middle" font-size="11">Middleware: session.user_id по сессии</text>
-  <text x="500" y="188" text-anchor="middle" font-size="11">Объектные права middleware не проверяет</text>
-  <text x="500" y="206" text-anchor="middle" font-size="11">Роль и владелец не берутся из JSON как доверенные (E1)</text>
+  <rect x="360" y="110" width="290" height="105" fill="#fff8e1" stroke="#9c6b00" stroke-width="1.6" rx="8"/>
+  <text x="505" y="134" text-anchor="middle" font-weight="bold">API / HTTP-маршрутизатор</text>
+  <text x="505" y="154" text-anchor="middle" font-size="11">Middleware: session.user_id по сессии</text>
+  <text x="505" y="172" text-anchor="middle" font-size="11">Объектные права middleware не проверяет</text>
+  <text x="505" y="190" text-anchor="middle" font-size="11">Роль и владелец не берутся из JSON как доверенные (E1)</text>
 
   <!-- Приложение -->
-  <rect x="360" y="280" width="280" height="130" fill="#ffffff" stroke="#222" stroke-width="1.6" rx="8"/>
-  <text x="500" y="307" text-anchor="middle" font-weight="bold">Приложение «Практикум»</text>
-  <text x="500" y="330" text-anchor="middle" font-size="11">E2: вход, чтение отчёта, оценка</text>
-  <text x="500" y="348" text-anchor="middle" font-size="11">E3: поиск по title, карточка, загрузка файла</text>
-  <text x="500" y="366" text-anchor="middle" font-size="11">E4: контакт (форма), PATCH профиля</text>
-  <text x="500" y="384" text-anchor="middle" font-size="11">E5: журналирование и эксплуатация</text>
+  <rect x="360" y="290" width="290" height="125" fill="#ffffff" stroke="#222" stroke-width="1.6" rx="8"/>
+  <text x="505" y="316" text-anchor="middle" font-weight="bold">Приложение «Практикум»</text>
+  <text x="505" y="338" text-anchor="middle" font-size="11">E2: вход, чтение отчёта, оценка</text>
+  <text x="505" y="356" text-anchor="middle" font-size="11">E3: поиск по title, карточка, загрузка файла</text>
+  <text x="505" y="374" text-anchor="middle" font-size="11">E4: контакт (форма), PATCH профиля</text>
+  <text x="505" y="392" text-anchor="middle" font-size="11">E5: журналирование и эксплуатация</text>
 
   <!-- Хранилища -->
-  <rect x="730" y="90" width="280" height="85" fill="#e8ffe8" stroke="#1b7a1b" stroke-width="1.6" rx="8"/>
-  <text x="870" y="125" text-anchor="middle" font-weight="bold">БД отчётов</text>
-  <text x="870" y="148" text-anchor="middle" font-size="11">reports, пользователи, группы, оценки</text>
+  <rect x="780" y="80" width="350" height="85" fill="#e8ffe8" stroke="#1b7a1b" stroke-width="1.6" rx="8"/>
+  <text x="955" y="114" text-anchor="middle" font-weight="bold">БД отчётов</text>
+  <text x="955" y="137" text-anchor="middle" font-size="11">reports, пользователи, группы, оценки</text>
 
-  <rect x="730" y="220" width="280" height="80" fill="#e8ffe8" stroke="#1b7a1b" stroke-width="1.6" rx="8"/>
-  <text x="870" y="255" text-anchor="middle" font-weight="bold">Файловое хранилище</text>
-  <text x="870" y="278" text-anchor="middle" font-size="11">файлы отчётов (лимит 5 MiB, E3.3)</text>
+  <rect x="780" y="225" width="350" height="80" fill="#e8ffe8" stroke="#1b7a1b" stroke-width="1.6" rx="8"/>
+  <text x="955" y="260" text-anchor="middle" font-weight="bold">Файловое хранилище</text>
+  <text x="955" y="283" text-anchor="middle" font-size="11">файлы отчётов (лимит 5 MiB, E3.3)</text>
 
-  <rect x="730" y="345" width="280" height="80" fill="#ffecec" stroke="#b00020" stroke-width="1.6" rx="8"/>
-  <text x="870" y="377" text-anchor="middle" font-weight="bold">Журнал событий</text>
-  <text x="870" y="400" text-anchor="middle" font-size="11">запросы, action, user_id, body (E5.1)</text>
+  <rect x="780" y="355" width="350" height="80" fill="#ffecec" stroke="#b00020" stroke-width="1.6" rx="8"/>
+  <text x="955" y="387" text-anchor="middle" font-weight="bold">Журнал событий</text>
+  <text x="955" y="410" text-anchor="middle" font-size="11">запросы, action, user_id, body (E5.1)</text>
 
   <!-- Политика доступа -->
-  <rect x="360" y="455" width="650" height="140" fill="#fafafa" stroke="#777" stroke-width="1.4" rx="8"/>
-  <text x="685" y="480" text-anchor="middle" font-weight="bold">Политика доступа (E1)</text>
-  <text x="380" y="505" font-size="11.5">• Студент 101 (G1, отчёт 501) и Студент 202 (G2, отчёт 502): читают только свои отчёты.</text>
-  <text x="380" y="525" font-size="11.5">• Преподаватель 301 назначен только на G1: читает и оценивает отчёты назначенной группы.</text>
-  <text x="380" y="545" font-size="11.5">• Администратор назначает роли; чтение/редактирование отчётов и изменение оценок — отдельные полномочия.</text>
-  <text x="380" y="565" font-size="11.5">• Неаутентифицированный пользователь отчёты не читает.</text>
+  <rect x="360" y="460" width="770" height="140" fill="#fafafa" stroke="#777" stroke-width="1.4" rx="8"/>
+  <text x="745" y="485" text-anchor="middle" font-weight="bold">Политика доступа (E1)</text>
+  <text x="380" y="510" font-size="12">• Студент 101 (G1, отчёт 501) и Студент 202 (G2, отчёт 502): читают только свои отчёты.</text>
+  <text x="380" y="532" font-size="12">• Преподаватель 301 назначен только на G1: читает и оценивает отчёты назначенной группы.</text>
+  <text x="380" y="554" font-size="12">• Администратор назначает роли; чтение отчётов и изменение оценок требуют отдельных полномочий.</text>
+  <text x="380" y="576" font-size="12">• Неаутентифицированный пользователь отчёты не читает.</text>
 
   <!-- Стрелки -->
-  <line x1="250" y1="250" x2="360" y2="185" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="255" y="225" font-size="11">HTTPS / Cookie / формы</text>
+  <line x1="250" y1="270" x2="360" y2="165" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="255" y="292" font-size="11">HTTPS / Cookie / формы</text>
 
-  <line x1="500" y1="225" x2="500" y2="280" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="510" y="258" font-size="11">вызов обработчиков</text>
+  <line x1="505" y1="215" x2="505" y2="290" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="515" y="258" font-size="11">вызов обработчиков</text>
 
-  <line x1="640" y1="155" x2="730" y2="132" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="650" y="130" font-size="11">SQL / чтение-запись</text>
+  <line x1="650" y1="155" x2="780" y2="130" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="660" y="125" font-size="11">SQL / чтение-запись</text>
 
-  <line x1="640" y1="320" x2="730" y2="260" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="650" y="305" font-size="11">файлы</text>
+  <line x1="650" y1="320" x2="780" y2="265" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="660" y="310" font-size="11">файлы</text>
 
-  <line x1="640" y1="380" x2="730" y2="385" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="650" y="372" font-size="11">события</text>
+  <line x1="650" y1="380" x2="780" y2="395" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="660" y="374" font-size="11">события</text>
 </svg>
